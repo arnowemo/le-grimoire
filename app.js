@@ -1,5 +1,5 @@
-const KEY='grimoireBudgetV1';
-const initial={settings:{startBalance:0,balanceDate:'',savings:0,goal:0,salary:0,caf:0},budget:[['Logement',0,'Fixe'],['Charges',0,'Fixe'],['Alimentation',0,'Variable'],['Transport',0,'Variable'],['Restaurants',0,'Variable'],['Loisirs',0,'Variable'],['Épargne',0,'Épargne'],['Divers',0,'Variable']],transactions:[]};
+const KEY='grimoireBudgetV2';
+const initial={settings:{startBalance:820.95,balanceDate:'2026-11-30',savings:2730,goal:4000,salary:1468.83,caf:231.25},budget:[['Logement',496.18,'Fixe'],['Charges',221.85,'Fixe'],['Alimentation',250,'Variable'],['Transport',160,'Variable'],['Restaurants',100,'Variable'],['Loisirs',100,'Variable'],['Épargne',150,'Épargne'],['Divers',70,'Variable']],transactions:[]};
 let data=load();
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch(e){return structuredClone(initial)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
