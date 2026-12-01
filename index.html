@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11101b">
+<meta name="description" content="Ton grimoire personnel de suivi financier.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Grimoire — Budget personnel</title>
+<style>
+:root{--bg:#0d0c14;--panel:#171522;--panel2:#201d2d;--line:#393348;--text:#f2edf8;--muted:#aaa1b8;--gold:#d8b56d;--violet:#a98be8;--green:#8bc99b;--red:#e58b91;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#302347 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 14px;max-width:1000px;margin:auto}.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:800}
+h1{font-family:Georgia,serif;font-size:32px;margin:6px 0 4px;letter-spacing:.02em}h2{font:22px Georgia,serif;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:0 18px 14px;max-width:1000px;margin:auto}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:10px 14px;font-weight:700;white-space:nowrap}
+nav button.active,.primary{background:linear-gradient(135deg,#7257a5,#46365f);border-color:#9c80cc}
+main{max-width:1000px;margin:auto;padding:0 16px 40px}.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#1d1a2a,#15131e);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 8px 26px #0003;margin-bottom:12px}
+.metric{font-size:25px;font-weight:800;margin-top:5px}.gold{color:var(--gold)}.green{color:var(--green)}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.bar{height:9px;background:#302b3d;border-radius:20px;overflow:hidden;margin-top:9px}.bar>span{display:block;height:100%;background:linear-gradient(90deg,#8065b3,var(--gold));border-radius:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row+.row{margin-top:10px}
+button,input,select{font:inherit}input,select{width:100%;background:#100f18;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px;margin-top:5px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{cursor:pointer}.primary{color:white}.danger{border-color:#75434b;color:#ffb5bb}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #302b3b}th{color:var(--muted);font-weight:600}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:var(--muted)}
+.listitem{padding:11px 0;border-bottom:1px solid #302b3b}.listitem:last-child{border:0}
+form .grid{gap:8px}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#d8b56d12;border-radius:8px;color:#ddd2bd;font-size:13px}
+canvas{width:100%;max-height:230px}footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(min-width:700px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{font-size:29px}}
+@media(max-width:420px){h1{font-size:28px}.grid{gap:8px}.card{padding:13px}.metric{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">✦ Registre des écus ✦</div><h1>Le Grimoire</h1><div class="sub">Ton tableau de bord financier · édition personnelle</div></header>
+<nav><button class="active" data-page="home">Vue d'ensemble</button><button data-page="transactions">Dépenses</button><button data-page="budget">Budget</button><button data-page="forecast">Prévisions</button><button data-page="settings">Réglages & données</button></nav>
+<main>
+<section id="home" class="page active">
+<div class="grid three">
+<div class="card"><div class="tiny">Revenus mensuels prévus</div><div class="metric green" id="incomeMetric">0 €</div><div class="tiny">À configurer</div></div>
+<div class="card"><div class="tiny">Épargne actuelle</div><div class="metric gold" id="savingsMetric">0 €</div><div class="tiny">Objectif personnalisable</div></div>
+<div class="card"><div class="tiny">Loisirs + restaurants</div><div class="metric" id="funMetric">0 €</div><div class="tiny">Enveloppes mensuelles</div></div>
+</div>
+<div class="card"><div class="row"><h2>Progression de l'épargne</h2><span class="pill" id="goalPct">0 %</span></div><div class="metric gold" id="goalRemaining">Configure ton objectif</div><div class="bar"><span id="goalBar" style="width:0%"></span></div></div>
+<div class="grid"><div class="card"><div class="tiny">Dépenses saisies ce mois</div><div class="metric" id="spentMetric">0 €</div><div class="tiny">Opérations ajoutées ou importées</div></div><div class="card"><div class="tiny">Budget hebdomadaire indicatif</div><div class="metric" id="weeklyMetric">0 €</div><div class="tiny">Enveloppes variables / 4,33</div></div></div>
+<div class="card"><h2>À surveiller</h2><div class="notice">Renseigne tes propres chiffres dans Réglages. Les données restent sur cet appareil et ne sont pas synchronisées.</div><div id="alerts" class="listitem"></div></div>
+</section>
+<section id="transactions" class="page"><div class="card"><h2>Ajouter une opération</h2><form id="txForm"><div class="grid"><div><label>Date<input type="date" id="txDate" required></label></div><div><label>Type<select id="txType"><option value="expense">Dépense</option><option value="income">Revenu</option><option value="saving">Virement épargne</option></select></label></div></div><label>Libellé<input id="txLabel" placeholder="Ex. courses, essence…" required></label><div class="grid"><div><label>Catégorie<select id="txCat"></select></label></div><div><label>Montant (€)<input id="txAmount" type="number" min="0.01" step="0.01" required></label></div></div><div class="actions"><button class="btn primary" type="submit">Ajouter l'opération</button></div></form></div><div class="card"><div class="row"><h2>Historique</h2><button class="btn" id="exportCsv">Exporter CSV</button></div><div id="txList"></div></div></section>
+<section id="budget" class="page"><div class="card"><h2>Enveloppes mensuelles</h2><div class="tiny">Définis tes limites dans Réglages.</div><div id="budgetList"></div></div><div class="card"><h2>Répartition</h2><canvas id="budgetChart" width="600" height="260"></canvas></div></section>
+<section id="forecast" class="page"><div class="card"><h2>Calendrier prévisionnel</h2><div class="notice">Le prévisionnel se construit à partir des paramètres et opérations que tu saisis. Vérifie les dates de prélèvement avant de t'y fier.</div><div id="forecastList"></div></div><div class="card"><h2>Simulation du mois</h2><p class="tiny">Renseigne tes revenus, ton solde de départ et tes charges dans Réglages pour établir une simulation personnalisée.</p></div></section>
+<section id="settings" class="page"><div class="card"><h2>Paramètres de départ</h2><form id="settingsForm"><div class="grid"><div><label>Solde courant (€)<input id="startBalance" type="number" step=".01"></label></div><div><label>Date du solde<input id="balanceDate" type="date"></label></div><div><label>Épargne actuelle (€)<input id="savings" type="number" step=".01"></label></div><div><label>Objectif d'épargne (€)<input id="goal" type="number" step=".01"></label></div><div><label>Revenu mensuel 1 (€)<input id="salary" type="number" step=".01"></label></div><div><label>Autre revenu mensuel (€)<input id="caf" type="number" step=".01"></label></div></div><div class="actions"><button class="btn primary" type="submit">Enregistrer les paramètres</button></div></form></div><div class="card"><h2>Importer un relevé CSV</h2><p class="tiny">Importe un CSV exporté depuis ta banque. Colonnes : date, libellé, montant, type (facultatif). Aucune connexion bancaire.</p><input type="file" id="csvFile" accept=".csv,text/csv"><div class="actions"><button class="btn" id="downloadTemplate">Télécharger un modèle CSV</button><button class="btn danger" id="resetData">Réinitialiser les données</button></div></div><div class="card"><h2>Confidentialité</h2><p class="tiny">Les opérations sont enregistrées localement dans le stockage de ce navigateur. Aucune connexion bancaire ni synchronisation cloud. Exporte régulièrement tes données CSV.</p></div></section>
+</main><footer>Le Grimoire · outil personnel hors-ligne · chiffres à vérifier</footer><script src="app.js"></script></body></html>
